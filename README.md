@@ -59,7 +59,9 @@ Built as a full-stack ML engineering project covering streaming ingestion, cloud
 ├── producer.py                  # NewsAPI → Kafka
 ├── consumer.py                  # Kafka → GCS (date-partitioned JSON)
 ├── load_to_bigquery.py          # GCS → BigQuery
-├── train_distilbert.py          # fine-tuning
+├── train.py                     # XGBoost on SQL features (exploratory)
+├── train_embeddings.py          # XGBoost on sentence embeddings (exploratory)
+├── train_distilbert.py          # fine-tuning (chosen approach)
 ├── distilbert-misinformation/   # saved model + tokenizer (training output, gitignored)
 ├── app.py                       # FastAPI service
 ├── dashboard.py                 # Streamlit dashboard
@@ -94,7 +96,7 @@ Three approaches were tried against the same train/test split (48,920 train rows
 2. **XGBoost on sentence embeddings** (`train_embeddings.py`) — 384-dim `all-MiniLM-L6-v2` embeddings of the title + content, cached to `.npy` files so they're only computed once.
 3. **Fine-tuned DistilBERT** (`train_distilbert.py`) — the model itself is the classifier; raw title + content text goes in, a fake probability comes out. No hand-engineered features, no separate embedding step.
 
-DistilBERT won on every tracked metric (see [Model comparison](#model-comparison) below) and is the only approach carried into this repo and the serving layer — `train.py` and `train_embeddings.py` were exploratory and aren't included here.
+DistilBERT won on every tracked metric (see [Model comparison](#model-comparison) below). All three scripts are kept in this repo to show the comparison, but only `train_distilbert.py`'s output (`distilbert-misinformation/`) feeds the serving layer — `train.py` and `train_embeddings.py` are exploratory and not wired into `app.py`.
 
 `train_distilbert.py` fine-tunes DistilBERT for binary classification on labelled Kaggle fake-news data. DistilBERT has 6 transformer layers and is roughly 40% smaller than BERT-base while retaining most of its language understanding — fine-tuning inherits that pretrained understanding and only teaches it what "fake" and "real" look like for this dataset.
 

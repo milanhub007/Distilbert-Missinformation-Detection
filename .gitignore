@@ -35,13 +35,6 @@ ENV/
 .vscode/
 
 # ============================================================
-# Training scripts not part of this repo's scope
-# (only train_distilbert.py is tracked)
-# ============================================================
-train.py
-train_embeddings.py
-
-# ============================================================
 # ML artifacts — trained models, checkpoints, tracking DBs, caches
 # (large binary outputs; regenerate via train_distilbert.py instead of versioning)
 # ============================================================
