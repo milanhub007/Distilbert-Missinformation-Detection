@@ -1,0 +1,63 @@
+# ============================================================
+# Secrets & credentials — never commit these
+# ============================================================
+.env
+.env.*
+*.env
+service-account*.json
+gcp-key*.json
+*-key.json
+*credentials*.json
+
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ============================================================
+# Virtual environments
+# ============================================================
+venv/
+.venv/
+env/
+ENV/
+
+# ============================================================
+# IDE
+# ============================================================
+.idea/
+.vscode/
+
+# ============================================================
+# Training scripts not part of this repo's scope
+# (only train_distilbert.py is tracked)
+# ============================================================
+train.py
+train_embeddings.py
+
+# ============================================================
+# ML artifacts — trained models, checkpoints, tracking DBs, caches
+# (large binary outputs; regenerate via train_distilbert.py instead of versioning)
+# ============================================================
+distilbert-misinformation/
+mlflow.db
+mlruns/
+mlartifacts/
+*.npy
+embeddings_cache.npy
+labels_cache.npy
+*.pt
+*.pth
+*.safetensors
+
+# ============================================================
+# OS junk
+# ============================================================
+.DS_Store
+Thumbs.db

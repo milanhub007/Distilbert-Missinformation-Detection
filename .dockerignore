@@ -1,0 +1,19 @@
+# Never let these into the image.
+# Credentials — the whole point of mounting at runtime instead.
+*.json
+*-key.json
+service-account*.json
+gcp-key*.json
+
+# Local junk that bloats the image or causes confusion
+__pycache__/
+*.pyc
+venv/
+.venv/
+.git/
+.idea/
+mlflow.db
+mlruns/
+*.npy
+embeddings_cache.npy
+labels_cache.npy
